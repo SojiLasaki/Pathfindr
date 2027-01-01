@@ -1,0 +1,2 @@
+# Holds your Google Maps API key. Never commit it.
+config.js

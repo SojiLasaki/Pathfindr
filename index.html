@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#000000">
+  <title>Pathfindr</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <video id="camera" autoplay muted playsinline></video>
+  <div class="scrim"></div>
+
+  <main id="setup" class="sheet glass">
+    <h1>Pathfindr</h1>
+    <p class="sub">Your lane, before you need it.</p>
+    <form id="trip">
+      <div class="fields">
+        <input id="from" placeholder="From: current location" autocomplete="off" aria-label="Starting point">
+        <input id="to" placeholder="Where to?" autocomplete="off" aria-label="Destination" required>
+      </div>
+      <label class="switch">Preview the drive (simulated)<input type="checkbox" id="simulate"></label>
+      <button class="glass-btn primary" id="go">Start guidance</button>
+    </form>
+    <button class="glass-btn" id="sample">Try sample drive</button>
+    <p class="note" id="status" role="status">Mount your phone and set your trip while parked. Lane advice is estimated from your next turn; road signs and markings come first.</p>
+  </main>
+
+  <div id="hud" hidden>
+    <header class="banner glass">
+      <svg id="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg>
+      <div>
+        <strong id="gap"></strong>
+        <span id="instruction"></span>
+      </div>
+    </header>
+
+    <div id="map" class="glass" hidden></div>
+
+    <footer>
+      <section class="director glass" id="director" aria-live="polite">
+        <h2 id="advice"></h2>
+        <p id="detail"></p>
+        <div id="lanes" role="group" aria-label="Tap the lane you are in"></div>
+        <p class="hint">Estimated lanes · tap the one you're in</p>
+      </section>
+      <nav class="controls">
+        <button class="glass-btn round" id="fewer" aria-label="Remove a lane">−</button>
+        <button class="glass-btn round" id="more" aria-label="Add a lane">+</button>
+        <button class="glass-btn" id="voice" aria-pressed="true">Voice on</button>
+        <button class="glass-btn danger" id="end">End</button>
+      </nav>
+      <p class="trip" id="remaining"></p>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
